@@ -1,0 +1,10 @@
+{
+  "Id": "SharpPortraits",
+  "DisplayName": "Sharp Custom Portraits",
+  "Author": "vladimir-shteel",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.27.0",
+  "GameVersion": "2.1.7",
+  "AssemblyName": "SharpPortraits.dll",
+  "EntryMethod": "SharpPortraits.Main.Load"
+}
