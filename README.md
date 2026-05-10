@@ -1,39 +1,37 @@
 # SharpPortraits
 
-Мод для **Pathfinder: Kingmaker** (Unity Mod Manager + Harmony).
+A mod for **Pathfinder: Kingmaker** (Unity Mod Manager + Harmony).
 
-Кастомный портет в игре выглядит как мыло? Какое качество ни ставь - текстура жмется как шакал?
-Держи мод убирающий размытие пользовательских портретов — игра отображает их в исходном разрешении, без билинейной фильтрации и компрессии.
+Are your custom portraits **blurry**, smudged, or look like soap no matter what graphics quality you pick? Does the texture get crunched to pieces regardless of resolution? This mod fixes blurry custom portraits — the game displays them at their original resolution, with no bilinear filtering and no compression. Sharp portraits, the way they were meant to look.
 
-В репозитории исходник, если кто-то захочит улучшить фильтрацию, качество или вообще добавить шейдеры.
-Готовый мод лежит в релизах к этому репозиторию.
+The repository contains the source in case anyone wants to improve filtering, quality, or even add shaders. The ready-to-use mod is available in the Releases section of this repo.
 
-## Установка
+## Installation
 
-1. Установить [Unity Mod Manager](https://www.nexusmods.com/site/mods/21) и применить его к Pathfinder: Kingmaker.
-2. Скачать релизный архив (или собрать из исходников — см. ниже).
-3. В UMM перетащить `.zip` на вкладку **Mods**, либо распаковать содержимое в `Pathfinder Kingmaker/Mods/SharpPortraits/`.
-4. Запустить игру.
+1. Install [Unity Mod Manager](https://www.nexusmods.com/site/mods/21) and apply it to Pathfinder: Kingmaker.
+2. Download the release archive (or build from source — see below).
+3. In UMM, drag the `.zip` onto the **Mods** tab, or extract the contents into `Pathfinder Kingmaker/Mods/SharpPortraits/`.
+4. Launch the game.
 
-## Сборка из исходников
+## Building from source
 
-Требуется .NET Framework 4.8 SDK и установленная игра с UMM (нужны DLL из `Kingmaker_Data/Managed`).
+Requires the .NET Framework 4.8 SDK and an installed copy of the game with UMM (the DLLs from `Kingmaker_Data/Managed` are needed).
 
-Путь к игре берётся в таком порядке:
+The game path is resolved in this order:
 
-1. MSBuild-свойство `KingmakerPath`:
+1. MSBuild property `KingmakerPath`:
    ```
    dotnet build -p:KingmakerPath="D:\Games\Pathfinder Kingmaker"
    ```
-2. Переменная окружения `KINGMAKER_PATH`:
+2. Environment variable `KINGMAKER_PATH`:
    ```powershell
    $env:KINGMAKER_PATH = "D:\Games\Pathfinder Kingmaker"
    dotnet build
    ```
-3. Локальный fallback в `SharpPortraits.csproj` (`D:\SteamLibrary\steamapps\common\Pathfinder Kingmaker`) — оставлен для удобства автора, для изменения задавайте свой путь через 1 или 2.
+3. A local fallback in `SharpPortraits.csproj` (`D:\SteamLibrary\steamapps\common\Pathfinder Kingmaker`) — left in for the author's convenience; override it via option 1 or 2.
 
-Собранная DLL и `Info.json` лежат в `bin/Debug/` или `bin/Release/`.
+The built DLL and `Info.json` end up in `bin/Debug/` or `bin/Release/`.
 
-## Лицензия
+## License
 
-[CC0 1.0 Universal](LICENSE) — public domain. Берите, форкайте, переделывайте, публикуйте, продавайте — без ограничений и без необходимости упоминать автора.
+[CC0 1.0 Universal](LICENSE). No restrictions, no attribution required.
