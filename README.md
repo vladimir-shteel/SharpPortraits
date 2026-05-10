@@ -2,7 +2,7 @@
 
 A mod for **Pathfinder: Kingmaker** (Unity Mod Manager + Harmony).
 
-Are your custom portraits **blurry**, smudged, or look like soap no matter what graphics quality you pick? Does the texture get crunched to pieces regardless of resolution? This mod fixes blurry custom portraits — the game displays them at their original resolution, with no bilinear filtering and no compression. Sharp portraits, the way they were meant to look.
+Are your custom portraits **blurry**, smudged, or look like soap no matter what graphics quality you pick? Does the texture get crunched to pieces regardless of resolution? This mod fixes blurry custom portraits — the game displays them at their original resolution. Sharp portraits, the way they were meant to look.
 
 The repository contains the source in case anyone wants to improve filtering, quality, or even add shaders. The ready-to-use mod is available in the Releases section of this repo.
 
