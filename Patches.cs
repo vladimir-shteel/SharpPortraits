@@ -35,26 +35,23 @@ namespace SharpPortraits
 
                 if (!File.Exists(portraitPath))
                 {
-                    Main.Log?.Log("Portrait file not found: " + portraitPath);
-                    __result = null;
-                    return false;
+                    return true;
                 }
 
                 byte[] data = File.ReadAllBytes(portraitPath);
 
-                // Ключевой фикс: mipChain: false.
-                // Без мипов Texture Quality в настройках не может переключиться на низкий уровень детализации.
-                Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, mipChain: false);
-                tex.LoadImage(data, markNonReadable: false);
-                tex.filterMode = FilterMode.Bilinear;
-                tex.anisoLevel = 0;
-                tex.Apply(updateMipmaps: false, makeNoLongerReadable: true);
+                // Главный фикс — mipChain: false. Ванила создаёт текстуру с
+                // мип-цепочкой, и при низком Texture Quality игра подменяет её на
+                // размытый мип-уровень. Без мипов портрет остаётся резким.
+                int width = baseSprite.texture.width;
+                int height = baseSprite.texture.height;
 
-                // Sprite по фактическим размерам PNG, а не по baseSprite
-                // это попутно чинит возможное обрезание/растяжение при нестандартных размерах.
+                Texture2D tex = new Texture2D(width, height, TextureFormat.RGBA32, mipChain: false);
+                tex.LoadImage(data);
+
                 var sprite = Sprite.Create(
                     tex,
-                    new Rect(0f, 0f, tex.width, tex.height),
+                    new Rect(0f, 0f, (float)width, (float)height),
                     new Vector2(0f, 0f),
                     200f);
 
@@ -65,8 +62,7 @@ namespace SharpPortraits
             catch (Exception ex)
             {
                 Main.Log?.Log("SharpPortraits LoadPortrait failed: " + ex);
-                __result = null;
-                return false;
+                return true;
             }
         }
     }
